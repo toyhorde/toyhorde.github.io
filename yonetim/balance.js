@@ -72,11 +72,11 @@ export const balance = {
   },
   {
    "name": "Minigun",
-   "rate": 11,
-   "damage": 1.8,
+   "rate": 13,
+   "damage": 1.56,
    "pellets": 1,
-   "single": 19.8,
-   "horde": 29.7,
+   "single": 20.3,
+   "horde": 30.4,
    "trait": "1 zombi deler",
    "starts": [
     26,
