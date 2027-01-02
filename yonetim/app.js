@@ -1,3 +1,4 @@
+import { balance } from './balance.js';
 import { bars, number } from './charts.js';
 import * as session from './session.js';
 
@@ -8,7 +9,7 @@ function h(tag, attrs = {}, ...children) {
     if (name.startsWith('on')) it.addEventListener(name.slice(2), value);
     else it.setAttribute(name, value);
   }
-  it.append(...children.filter((child) => child !== null && child !== undefined));
+  it.append(...children.filter((child) => child !== null && child !== undefined && child !== false));
   return it;
 }
 const show = (...children) => main.replaceChildren(...children);
@@ -134,7 +135,38 @@ function dashboard(data, count) {
   ];
 }
 
-const chosen = { channel: 'live', days: 14 };
+/** [3, 4, 5, 9] => "3-5, 9" */
+const ranges = (list) => list.reduce((runs, it) => {
+  const last = runs.at(-1);
+  if (last && last[1] === it - 1) last[1] = it;
+  else runs.push([it, it]);
+  return runs;
+}, []).map(([from, to]) => (from === to ? from : `${from}-${to}`)).join(', ') || '–';
+const percent = (part) => `%${Math.round(part * 100)}`;
+
+function balanceView() {
+  const { weapons, rivals, bosses, giants, star, showTime, rageAt, dare } = balance;
+  const thousand = (hp) => Math.round(hp / 100) / 10;
+  return [
+    card('Silahlar', `Bir askerin, yükseltmesiz ve bütün mermileri isabet ederse saniyede verdiği hasar. Son silahtan sonraki her sandık bir yıldızdır: hasar +${percent(star)}.`,
+      table(['Silah', 'Boss gücü', 'Artış', 'Sürü gücü', 'Atış/sn', 'Mermi hasarı', 'Mermi', 'Başladığı bölüm', 'Özellik'],
+        weapons.map((it, i) => [it.name, number(it.single), i ? `+${percent(it.single / weapons[i - 1].single - 1)}` : '–', number(it.horde), number(it.rate),
+          number(it.damage), it.pellets, ranges(it.starts), it.trait]))),
+    card('Özel silahlar', 'Yerine geçtiği silahın sürü gücüne göre.',
+      table(['Silah', 'Sürüye karşı', 'Bossa karşı', 'Özellik'], rivals.map((it) => [it.name, percent(it.horde), percent(it.giant), it.trait]))),
+    card('Boss canı (bin)', 'İlk 30 bölüm. Sonrakiler bunlardan karılır ve giderek sertleşir.',
+      bars(bosses.map((it) => ({ value: thousand(it.hp), label: String(it.level), tip: `${it.level}. bölüm, ${it.name}: ${number(it.hp)} can` })),
+        'Bölüm bölüm boss canı', innerWidth < 700 ? {} : { width: 1060, height: 260 }),
+      h('p', {}, `Ekip çok güçlüyse boss yine de yaklaşık ${showTime} saniye dayanacak kadar can alır. ${dare.after} bölümü üst üste ilk denemede geçene can ${percent(dare.harder)} ile ${percent(dare.most)} arası artar. Canı ${percent(rageAt)} altına inince boss kızar.`)),
+    card('Bölüm bölüm bosslar', 'Zombi dayanıklılığı, zombilerin can çarpanıdır; yol ilerledikçe ayrıca artar.',
+      table(['Bölüm', 'Boss', 'Can', 'Yanındaki zombi', 'Zombi dayanıklılığı', 'Başlangıç silahı', 'Dünya'],
+        bosses.map((it) => [it.level, it.name, number(it.hp), it.escort, `x${number(it.toughness)}`, it.weapon, it.world]))),
+    card('Boss saldırıları', 'Yüzde, isabet ederse ekibin ne kadarını götürdüğüdür.',
+      table(['Boss', 'Bölümler', 'Saldırılar'], giants.map((it) => [it.name, ranges(it.levels), it.attacks.join(' · ')]))),
+  ];
+}
+
+const chosen = { view: 'players',  channel: 'live', days: 14 };
 async function open() {
   let data;
   try {
@@ -151,10 +183,13 @@ async function open() {
     box.value = String(chosen[key]);
     return box;
   };
+  const players = chosen.view === 'players';
   show(h('header', {}, h('h1', {}, 'Toy Horde yönetim'),
-    pick('days', 'Kaç gün', [[7, 'Son 7 gün'], [14, 'Son 14 gün'], [30, 'Son 30 gün'], [90, 'Son 90 gün']]),
-    pick('channel', 'Hangi oyun', [['live', 'App Store'], ['test', 'Deneme (TestFlight)']]),
-    h('button', { onclick: open }, 'Yenile'), h('button', { onclick: leave }, 'Çıkış')), ...dashboard(data, chosen.days));
+    pick('view', 'Bölüm', [['players', 'Oyuncular'], ['balance', 'Silahlar ve bosslar']]),
+    players && pick('days', 'Kaç gün', [[7, 'Son 7 gün'], [14, 'Son 14 gün'], [30, 'Son 30 gün'], [90, 'Son 90 gün']]),
+    players && pick('channel', 'Hangi oyun', [['live', 'App Store'], ['test', 'Deneme (TestFlight)']]),
+    players && h('button', { onclick: open }, 'Yenile'), h('button', { onclick: leave }, 'Çıkış')),
+    ...(players ? dashboard(data, chosen.days) : balanceView()));
 }
 async function leave() {
   await session.signOut();

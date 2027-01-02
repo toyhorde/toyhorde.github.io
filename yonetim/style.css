@@ -33,3 +33,4 @@ th { color: var(--ink2); font-weight: 500; }
 th:first-child, td:first-child { text-align: left; }
 tbody tr:hover { background: var(--hover); }
 #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--surface); padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+th:last-child:not(:nth-child(-n+2)), td:last-child:not(:nth-child(-n+2)) { white-space: normal; min-width: 150px; }
