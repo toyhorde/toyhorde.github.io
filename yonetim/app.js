@@ -148,8 +148,8 @@ function balanceView() {
   const { weapons, rivals, bosses, giants, star, showTime, rageAt, dare } = balance;
   const thousand = (hp) => Math.round(hp / 100) / 10;
   return [
-    card('Silahlar', `Bir askerin, yükseltmesiz ve bütün mermileri isabet ederse saniyede verdiği hasar. Son silahtan sonraki her sandık bir yıldızdır: hasar +${percent(star)}.`,
-      table(['Silah', 'Boss gücü', 'Artış', 'Sürü gücü', 'Atış/sn', 'Mermi hasarı', 'Mermi', 'Başladığı bölüm', 'Özellik'],
+    card('Silahlar', `Bir askerin, yükseltmesiz ve bütün mermileri isabet ederse saniyede verdiği hasar. Her bölüm Tabanca ile başlar; ekip ilk üç silahlı kapıda o bölümün silahına yetişir. Son silahtan sonraki her sandık bir yıldızdır: hasar +${percent(star)}.`,
+      table(['Silah', 'Boss gücü', 'Artış', 'Sürü gücü', 'Atış/sn', 'Mermi hasarı', 'Mermi', 'Yolda yetişilen bölüm', 'Özellik'],
         weapons.map((it, i) => [it.name, number(it.single), i ? `+${percent(it.single / weapons[i - 1].single - 1)}` : '–', number(it.horde), number(it.rate),
           number(it.damage), it.pellets, ranges(it.starts), it.trait]))),
     card('Özel silahlar', 'Yerine geçtiği silahın sürü gücüne göre.',
@@ -159,7 +159,7 @@ function balanceView() {
         'Bölüm bölüm boss canı', innerWidth < 700 ? {} : { width: 1060, height: 260 }),
       h('p', {}, `Ekip çok güçlüyse boss yine de yaklaşık ${showTime} saniye dayanacak kadar can alır. ${dare.after} bölümü üst üste ilk denemede geçene can ${percent(dare.harder)} ile ${percent(dare.most)} arası artar. Canı ${percent(rageAt)} altına inince boss kızar.`)),
     card('Bölüm bölüm bosslar', 'Zombi dayanıklılığı, zombilerin can çarpanıdır; yol ilerledikçe ayrıca artar.',
-      table(['Bölüm', 'Boss', 'Can', 'Yanındaki zombi', 'Zombi dayanıklılığı', 'Başlangıç silahı', 'Dünya'],
+      table(['Bölüm', 'Boss', 'Can', 'Yanındaki zombi', 'Zombi dayanıklılığı', 'Yolda yetişilen silah', 'Dünya'],
         bosses.map((it) => [it.level, it.name, number(it.hp), it.escort, `x${number(it.toughness)}`, it.weapon, it.world]))),
     card('Boss saldırıları', 'Yüzde, isabet ederse ekibin ne kadarını götürdüğüdür.',
       table(['Boss', 'Bölümler', 'Saldırılar'], giants.map((it) => [it.name, ranges(it.levels), it.attacks.join(' · ')]))),
