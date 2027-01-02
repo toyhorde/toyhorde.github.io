@@ -40,9 +40,9 @@ export const balance = {
   },
   {
    "name": "Pompalı",
-   "rate": 2.4,
+   "rate": 1.5,
    "damage": 0.8,
-   "pellets": 5,
+   "pellets": 8,
    "single": 9.6,
    "horde": 9.6,
    "trait": "–",
@@ -56,12 +56,12 @@ export const balance = {
   },
   {
    "name": "Tüfek",
-   "rate": 5.5,
-   "damage": 2.1,
+   "rate": 3.5,
+   "damage": 3.3,
    "pellets": 1,
-   "single": 11.6,
-   "horde": 17.3,
-   "trait": "1 zombi deler",
+   "single": 11.5,
+   "horde": 23.1,
+   "trait": "2 zombi deler",
    "starts": [
     21,
     22,
@@ -88,11 +88,11 @@ export const balance = {
   },
   {
    "name": "Roketatar",
-   "rate": 1.6,
-   "damage": 17,
+   "rate": 1.1,
+   "damage": 24.8,
    "pellets": 1,
-   "single": 27.2,
-   "horde": 43.4,
+   "single": 27.3,
+   "horde": 49.2,
    "trait": "patlar, çevresine de vurur",
    "starts": []
   },
@@ -229,27 +229,27 @@ export const balance = {
    "level": 11,
    "world": "Dino Kanyonu",
    "name": "Teneke Rex",
-   "hp": 38000,
+   "hp": 37200,
    "escort": 80,
-   "toughness": 3.84,
+   "toughness": 3.76,
    "weapon": "Hafif Makineli"
   },
   {
    "level": 12,
    "world": "Dino Kanyonu",
    "name": "Koca Kartopu",
-   "hp": 130000,
+   "hp": 128000,
    "escort": 80,
-   "toughness": 4.74,
+   "toughness": 4.63,
    "weapon": "Hafif Makineli"
   },
   {
    "level": 13,
    "world": "Dino Kanyonu",
    "name": "Pofuduk",
-   "hp": 170000,
+   "hp": 167000,
    "escort": 88,
-   "toughness": 4.99,
+   "toughness": 4.88,
    "weapon": "Hafif Makineli"
   },
   {
@@ -283,18 +283,18 @@ export const balance = {
    "level": 17,
    "world": "Kar Küresi",
    "name": "Pofuduk",
-   "hp": 340000,
+   "hp": 357000,
    "escort": 96,
-   "toughness": 8.28,
+   "toughness": 8.7,
    "weapon": "Pompalı"
   },
   {
    "level": 18,
    "world": "Kar Küresi",
    "name": "Kaptan Vakvak",
-   "hp": 370000,
+   "hp": 389000,
    "escort": 104,
-   "toughness": 14.6,
+   "toughness": 15.4,
    "weapon": "Pompalı"
   },
   {
@@ -319,45 +319,45 @@ export const balance = {
    "level": 21,
    "world": "Gece Lunaparkı",
    "name": "Bay Boing",
-   "hp": 500000,
+   "hp": 616000,
    "escort": 112,
-   "toughness": 22.5,
+   "toughness": 27.8,
    "weapon": "Tüfek"
   },
   {
    "level": 22,
    "world": "Gece Lunaparkı",
    "name": "İç İçe Bebek",
-   "hp": 790000,
+   "hp": 869000,
    "escort": 112,
-   "toughness": 15.4,
+   "toughness": 16.9,
    "weapon": "Tüfek"
   },
   {
    "level": 23,
    "world": "Gece Lunaparkı",
    "name": "Kaptan Vakvak",
-   "hp": 1100000,
+   "hp": 1360000,
    "escort": 120,
-   "toughness": 17.9,
+   "toughness": 22.1,
    "weapon": "Tüfek"
   },
   {
    "level": 24,
    "world": "Gece Lunaparkı",
    "name": "Teneke Robot",
-   "hp": 1148000,
+   "hp": 1410000,
    "escort": 120,
-   "toughness": 18,
+   "toughness": 22.2,
    "weapon": "Tüfek"
   },
   {
    "level": 25,
    "world": "Gece Lunaparkı",
    "name": "Kral Çatırt",
-   "hp": 1300000,
+   "hp": 1430000,
    "escort": 136,
-   "toughness": 26.5,
+   "toughness": 29.2,
    "weapon": "Tüfek"
   },
   {
